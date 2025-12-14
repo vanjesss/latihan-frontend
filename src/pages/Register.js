@@ -3,20 +3,27 @@ import api from '../api/api';
 import { useNavigate, Link } from 'react-router-dom';
 import { Form, Button, Card, Container, Alert } from 'react-bootstrap';
 
-if (!form.name || !form.email || !form.password) {
-  return alert("Semua field wajib diisi!");
-}
-
 function Register() {
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!form.name || !form.email || !form.password) {
+      alert('Semua field wajib diisi!');
+      return;
+    }
+
     setError('');
     setLoading(true);
     try {
@@ -24,7 +31,8 @@ function Register() {
       alert('Registrasi berhasil! Silakan login.');
       navigate('/login');
     } catch (err) {
-      const msg = err?.response?.data?.message || 'Registrasi gagal';
+      const msg =
+        err?.response?.data?.message || 'Registrasi gagal';
       setError(msg);
     } finally {
       setLoading(false);

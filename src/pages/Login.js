@@ -3,10 +3,6 @@ import api from '../api/api';
 import { useNavigate, Link } from 'react-router-dom';
 import { Form, Button, Card, Container, Alert } from 'react-bootstrap';
 
-if (!form.email || !form.password) {
-  return alert("Email dan password wajib diisi!");
-}
-
 function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
@@ -15,6 +11,12 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!form.email || !form.password) {
+      alert('Email dan password wajib diisi!');
+      return;
+    }
+
     setError('');
     setLoading(true);
     try {
@@ -22,7 +24,8 @@ function Login() {
       localStorage.setItem('token', res.data.token);
       navigate('/dashboard');
     } catch (err) {
-      const msg = err?.response?.data?.message || 'Email atau password salah';
+      const msg =
+        err?.response?.data?.message || 'Email atau password salah';
       setError(msg);
     } finally {
       setLoading(false);
@@ -37,21 +40,23 @@ function Login() {
         <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-3">
             <Form.Control
-              name="email"
               type="email"
               placeholder="Email"
               value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, email: e.target.value })
+              }
               required
             />
           </Form.Group>
           <Form.Group className="mb-3">
             <Form.Control
-              name="password"
               type="password"
               placeholder="Password"
               value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, password: e.target.value })
+              }
               required
             />
           </Form.Group>
